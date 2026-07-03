@@ -1,0 +1,230 @@
+/* ============================================================
+   THE DAVE HAWKINS ARCHIVE
+   craigslist-core — matches dhawkinslinks + halfaliveep.
+   pure system fonts, gray bars, blue links, offset-shadow cards,
+   win95 outset buttons, brutalist bottom player.
+   ============================================================ */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 10px 10px 96px 10px;
+    background: #f6f6f6;
+    background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,.01) 2px, rgba(0,0,0,.01) 4px),
+        repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(0,0,0,.01) 2px, rgba(0,0,0,.01) 4px);
+    color: #000;
+}
+
+a { color: #00c; }
+a:visited { color: #551a8b; }
+
+h1 {
+    font-size: 16px;
+    margin: 10px 0 3px 0;
+    border-bottom: 3px double #999;
+    padding-bottom: 8px;
+    letter-spacing: 1px;
+}
+h2 { font-size: 13px; font-weight: normal; color: #666; margin: 0 0 10px 0; }
+h3 {
+    font-size: 12px;
+    margin: 18px 0 6px 0;
+    background: #eee;
+    padding: 3px 5px;
+    border: 1px solid #ccc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+hr { border: none; border-top: 1px solid #ccc; margin: 12px 0; }
+
+.small { font-size: 11px; color: #666; }
+.howto { margin: 10px 0; }
+.howto b { color: #9B4A34; }
+.jump { margin: 10px 0; }
+.jump a { margin: 0 2px; }
+
+/* ===== Hero newsletter panel (verbatim craigslist pattern) ===== */
+.panel { border: 1px solid #333; padding: 12px; margin: 12px 0; background: #fff; }
+.panel-hero { border: 2px solid #333; background: #fffef5; }
+.panel-title { font-weight: bold; font-size: 13px; margin: 0 0 8px 0; }
+.panel-subtitle { font-size: 11px; color: #666; margin: 0 0 10px 0; font-style: italic; }
+.panel form { margin: 0; padding: 0; background: none; }
+.panel input[type="email"] { padding: 4px 6px; font-size: 12px; width: 140px; }
+.panel input[type="submit"] { padding: 4px 12px; font-size: 11px; cursor: pointer; }
+
+/* ===== Release cards (the old-eBay listing item) ===== */
+.rel {
+    background: #fff;
+    border: 2px solid #333;
+    padding: 12px;
+    margin: 10px 0;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.15);
+    overflow: hidden;
+}
+.rel.now-playing { box-shadow: 4px 4px 0 #9B4A34; }
+.rel-head { display: flex; gap: 12px; }
+.rel-art {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border: 1px solid #333;
+    flex-shrink: 0;
+}
+.rel-art-ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-weight: bold;
+    font-size: 13px;
+    color: #fff;
+    background: #4F6A89;
+    padding: 4px;
+    line-height: 1.2;
+}
+.rel-main { flex: 1; min-width: 0; }
+.rel-title { font-weight: bold; font-size: 15px; }
+.rel-badge {
+    font-size: 9px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #fff;
+    background: #9B4A34;
+    padding: 1px 4px;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+.rel-meta { font-family: 'Courier New', monospace; font-size: 11px; color: #666; margin: 2px 0 8px 0; }
+
+/* action row */
+.rel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0; }
+.rel-links { font-size: 11px; margin-top: 6px; }
+.rel-links .sep { color: #999; margin: 0 4px; }
+.rel-links .bandcamp { font-weight: bold; }
+
+/* win95 outset play / download buttons */
+.btn95 {
+    width: 26px; height: 26px;
+    background: #ccc;
+    border: 1px outset #999;
+    padding: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    vertical-align: middle; cursor: pointer; text-decoration: none;
+}
+.btn95:hover { background: #222; }
+.btn95:hover svg { fill: #fff; }
+.btn95:active { border-style: inset; }
+.btn95 svg { width: 13px; height: 13px; fill: #000; }
+
+/* text-link actions */
+.txtlink {
+    font-size: 11px;
+    color: #00c;
+    text-decoration: underline;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+.txtlink:hover { color: #fff; background: #00c; padding: 0 2px; text-decoration: none; }
+
+/* EP tracklist */
+.ep-tracks { list-style: none; padding: 0; margin: 8px 0 0 0; border-top: 1px solid #ddd; }
+.ep-track {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 0;
+    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+}
+.ep-num { font-family: 'Courier New', monospace; font-weight: bold; color: #666; font-size: 12px; width: 16px; text-align: right; }
+.ep-title { font-size: 13px; }
+.ep-track.now-playing .ep-title { font-weight: bold; }
+.ep-track.now-playing .ep-title:before { content: "\25B6 "; color: #9B4A34; font-size: 10px; }
+.ep-dur { font-family: 'Courier New', monospace; font-size: 11px; color: #666; }
+.ep-spacer { flex: 1; }
+
+/* B-side */
+.rel-bside { margin-top: 8px; padding-top: 8px; border-top: 1px solid #ddd; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.bside-tag { font-size: 9px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #4F6A89; border: 1px solid #4F6A89; padding: 1px 4px; }
+.bside-title { font-size: 13px; }
+
+/* inline expandables (lyrics + video) */
+.rel-extra { margin-top: 8px; }
+.lyrics-box {
+    display: none;
+    margin-top: 8px;
+    padding: 8px 10px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-left: 2px solid #9B4A34;
+    font-size: 12px;
+    color: #333;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    max-height: 320px;
+    overflow-y: auto;
+}
+.lyrics-box.open { display: block; }
+.video-box {
+    display: none;
+    margin-top: 8px;
+    background: #000;
+    border: 1px solid #333;
+}
+.video-box.open { display: block; }
+.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ===== Footer ===== */
+.footer { font-size: 11px; color: #666; margin-top: 15px; line-height: 1.7; }
+
+/* ============================================================
+   BRUTALIST BOTTOM PLAYER  (mirrors halfaliveep .now-playing)
+   ============================================================ */
+.player {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    width: 100%;
+    padding: 8px 12px;
+    background: #fff;
+    border-top: 2px solid #333;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.15);
+    display: none;
+    z-index: 9999;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+.player.active { display: block; }
+.player-row { display: block; }
+.player-ctrls { margin-left: 4px; }
+.ctrl-btn { color: #00c; cursor: pointer; text-decoration: underline; margin: 0 2px; }
+.ctrl-btn:hover { color: #fff; background: #00c; padding: 0 2px; text-decoration: none; }
+.player-time { font-family: 'Courier New', monospace; color: #666; float: right; }
+.progress { width: 100%; height: 6px; background: #ccc; margin: 6px 0 0 0; cursor: pointer; }
+.progress-fill { height: 100%; background: #666; width: 0%; }
+.player-lyric {
+    margin: 5px 0 0 0;
+    padding: 0 0 0 10px;
+    border-left: 2px solid #999;
+    font-size: 11px;
+    color: #444;
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 16px;
+}
+
+/* ===== narrow screens ===== */
+@media (max-width: 480px) {
+    .rel-head { flex-direction: column; }
+    .rel-art, .rel-art-ph { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+    .player-time { float: none; display: block; margin-top: 4px; }
+    .player-ctrls { display: block; margin: 4px 0 0 0; }
+}

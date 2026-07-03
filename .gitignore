@@ -1,0 +1,13 @@
+.DS_Store
+*.log
+
+# Stale duplicate WAV masters (canonical copies live in each song's own
+# folder). Masters stay OFF the public site — the shipped downloads are the
+# MP3s in mp3/. Kept locally but never committed.
+audio/
+
+# Superseded cover art, replaced by the keyed art/<key>.jpg files.
+art/bones.png
+art/halfaliveep.png
+art/howmanymoredecembers.png
+art/woolandfur.png

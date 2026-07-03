@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>the dave hawkins archive - all my music, one place</title>
+    <meta name="description" content="The whole vault — every song, video, and lyric from Dave Hawkins. Stream it, watch it, read it, download it. Newest first.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="art/halfalive.jpg" type="image/jpeg">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="99efd3af-3c2e-490e-adc0-aa7a12c5f68a"></script>
+</head>
+<body>
+
+<h1>the dave hawkins archive</h1>
+<h2>every song, every video, every lyric. denver, co.</h2>
+<p class="small">the whole vault, newest first. stream it, watch it, read it, take it home.</p>
+
+<!-- HERO: Newsletter -->
+<div class="panel panel-hero">
+    <p class="panel-title">step inside &mdash; join the email list</p>
+    <p class="panel-subtitle">this is the home base. social platforms are owned by billionaires; this isn't. new songs, videos, and the occasional letter, straight to your inbox.</p>
+    <form action="https://buttondown.com/api/emails/embed-subscribe/iamdavehawkins" method="post" target="popupwindow" onsubmit="window.open('https://newsletter.iamdavehawkins.com', 'popupwindow')">
+        <input type="email" name="email" placeholder="your@email.com">
+        <input type="submit" value="join the list">
+        <input type="hidden" value="1" name="embed">
+    </form>
+</div>
+
+<p class="small howto">&#9654; play &middot; lyrics &middot; video &middot; &#8595; mp3. everything streams free right here. to buy or grab lossless files, follow the <b>bandcamp</b> links &mdash; that supports the music most directly.</p>
+
+<p class="small jump" id="yearJump">jump to: </p>
+
+<!-- The archive (rendered by script.js) -->
+<div id="archive"></div>
+
+<hr>
+
+<div class="footer">
+    made it to the bottom of the box? <a href="#top">join the email list</a> so you never miss the next one.<br>
+    <a href="https://iamdavehawkins.com" target="_blank" rel="noopener">home</a> &middot;
+    <a href="https://iamdavehawkins.bandcamp.com" target="_blank" rel="noopener">bandcamp</a> &middot;
+    <a href="https://nicethings.iamdavehawkins.com" target="_blank" rel="noopener">nice things</a> &middot;
+    <a href="https://friends.iamdavehawkins.com" target="_blank" rel="noopener">friends</a><br>
+    made with love in denver, co
+</div>
+
+<!-- Brutalist bottom player -->
+<div class="player" id="player">
+    <span class="player-row">
+        <b>now playing:</b> <span id="playerTitle">&mdash;</span> <span class="small" id="playerAlbum"></span>
+        <span class="player-ctrls">
+            <a href="#" class="ctrl-btn" id="prevBtn">&lsaquo; prev</a>
+            <a href="#" class="ctrl-btn" id="playBtn">pause</a>
+            <a href="#" class="ctrl-btn" id="nextBtn">next &rsaquo;</a>
+            <a href="#" class="ctrl-btn" id="stopBtn">stop</a>
+        </span>
+        <span class="player-time"><span id="currentTime">0:00</span> / <span id="totalTime">0:00</span></span>
+    </span>
+    <div class="progress" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="player-lyric" id="playerLyric"></div>
+</div>
+
+<audio id="audioPlayer"></audio>
+<script src="script.js"></script>
+</body>
+</html>
