@@ -177,15 +177,39 @@ hr { border: none; border-top: 1px solid #ccc; margin: 12px 0; }
     overflow-y: auto;
 }
 .lyrics-box.open { display: block; }
-.video-box {
-    display: none;
-    margin-top: 10px;
+/* video thumbnails — click-to-play facades */
+.vids { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
+.vid {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    border: 2px solid #333;
     background: #000;
-    border: 1px solid #333;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.15);
 }
-.video-box.open { display: block; }
-.video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; }
-.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.vid-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.vid-play {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 58px; height: 40px;
+    background: rgba(155,74,52,0.92);
+    border: 2px solid #fff;
+}
+.vid-play::after {
+    content: ""; position: absolute; top: 50%; left: 56%; transform: translate(-50%, -50%);
+    border-style: solid; border-width: 9px 0 9px 15px;
+    border-color: transparent transparent transparent #fff;
+}
+.vid:hover .vid-play { background: #9B4A34; }
+.vid-cap {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.66); color: #fff;
+    font-size: 13px; padding: 5px 8px;
+}
+.vid.playing { max-width: 100%; cursor: default; box-shadow: none; }
+.vid-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+.vid-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* ===== Footer ===== */
 .footer { font-size: 13px; color: #666; margin-top: 18px; line-height: 1.7; }

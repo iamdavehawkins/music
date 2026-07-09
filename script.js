@@ -236,7 +236,20 @@ function dlBtn(audio, title) {
   return `<a class="btn95" href="${esc(audio)}" download title="Download MP3" aria-label="Download ${esc(title)} mp3">${ICON_DL}</a>`;
 }
 function lyricsLink(key) { return `<button class="txtlink" data-lyrics="${esc(key)}">lyrics</button>`; }
-function videoLink(id, key) { return `<button class="txtlink" data-video="${esc(id)}" data-vkey="${esc(key)}">video</button>`; }
+
+// Click-to-play YouTube thumbnail (facade — no iframe loads until clicked).
+function videoFacade(id, label) {
+  return `<div class="vid" data-vid="${esc(id)}" role="button" tabindex="0" aria-label="Play video: ${esc(label)}">
+      <img class="vid-thumb" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy">
+      <span class="vid-play" aria-hidden="true"></span>
+      <span class="vid-cap">&#9654; ${esc(label)}</span>
+    </div>`;
+}
+function videosRow(items) {
+  const v = (items || []).filter(x => x && x.id);
+  if (!v.length) return '';
+  return `<div class="vids">${v.map(x => videoFacade(x.id, x.label)).join('')}</div>`;
+}
 
 function linksRow(links) {
   if (!links) return '';
@@ -256,7 +269,6 @@ function singleActions(t) {
   const a = [];
   if (t.audio) a.push(playBtn(t.key));
   if (t.lyrics) a.push(lyricsLink(t.key));
-  if (t.video) a.push(videoLink(t.video, t.key));
   if (t.audio) a.push(dlBtn(t.audio, t.title));
   return a.join(' ');
 }
@@ -267,10 +279,10 @@ function liveBlock(live) {
   const acts = [];
   if (live.audio) acts.push(playBtn(live.key));
   if (live.audio) acts.push(dlBtn(live.audio, live.title));
-  if (live.video) acts.push(videoLink(live.video, live.key));
   return `
     <div class="rel-live">
-      <div class="rel-live-row"><span class="live-tag">live</span>${acts.join(' ')}</div>
+      <div class="rel-live-row"><span class="live-tag">live</span>${acts.join(' ') || '<span class="small">live performance</span>'}</div>
+      ${videosRow([{ id: live.video, label: 'watch the live performance' }])}
       ${live.links ? linksRow(live.links) : ''}
     </div>`;
 }
@@ -289,12 +301,12 @@ function renderCapsule(r) {
         <span class="ep-title">${esc(t.title)}</span>
         <span class="ep-spacer"></span>
         ${t.lyrics ? lyricsLink(t.key) : ''}
-        ${t.video ? videoLink(t.video, t.key) : ''}
         ${t.audio ? dlBtn(t.audio, t.title) : ''}
       </li>`).join('');
     body = `
       <div class="rel-actions"><button class="txtlink" data-playalbum="${esc(r.key)}">&#9654; play all</button></div>
-      <ul class="ep-tracks">${rows}</ul>`;
+      <ul class="ep-tracks">${rows}</ul>
+      ${videosRow(r.tracks.map(t => ({ id: t.video, label: t.title + ' — video' })))}`;
   } else {
     body = `<div class="rel-actions">${singleActions(r) || '<span class="small">stream below</span>'}</div>`;
     if (r.bside) {
@@ -317,11 +329,11 @@ function renderCapsule(r) {
           <div class="rel-title">${esc(r.title)}${badge}</div>
           <div class="rel-meta">${esc(String(r.year))} &middot; ${typeLabel}</div>
           ${body}
+          ${videosRow([{ id: r.video, label: 'watch the video' }])}
           ${linksRow(r.links)}
           ${liveBlock(r.live)}
           <div class="rel-extra">
             <div class="lyrics-box"></div>
-            <div class="video-box"><div class="video-frame"></div></div>
           </div>
         </div>
       </div>
@@ -479,18 +491,14 @@ async function toggleLyrics(key, btn) {
   box.classList.add('open');
   box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
-function toggleVideo(id, key, btn) {
-  const card = btn.closest('.rel');
-  const box = card.querySelector('.video-box');
-  const frame = box.querySelector('.video-frame');
-  if (box.classList.contains('open') && box.dataset.id === id) {
-    box.classList.remove('open'); frame.innerHTML = ''; return;
-  }
-  frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="music video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-  box.dataset.id = id;
-  box.classList.add('open');
-  if (!audio.paused) audio.pause();
-  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+// Swap a thumbnail facade for the actual player, in place.
+function playFacade(el) {
+  if (el.classList.contains('playing')) return;
+  const id = el.dataset.vid;
+  el.innerHTML = `<div class="vid-frame"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0" title="video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+  el.classList.add('playing');
+  el.removeAttribute('role');
+  if (!audio.paused) audio.pause();  // don't fight the audio player
 }
 
 // ============================================================
@@ -503,8 +511,15 @@ archiveEl.addEventListener('click', (e) => {
   if (pa) { playAlbum(pa.dataset.playalbum); return; }
   const ly = e.target.closest('[data-lyrics]');
   if (ly) { toggleLyrics(ly.dataset.lyrics, ly); return; }
-  const vi = e.target.closest('[data-video]');
-  if (vi) { toggleVideo(vi.dataset.video, vi.dataset.vkey, vi); return; }
+  const vid = e.target.closest('[data-vid]');
+  if (vid) { playFacade(vid); return; }
+});
+
+// Keyboard activation for the thumbnail facades (role=button)
+archiveEl.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const vid = e.target.closest('[data-vid]');
+  if (vid) { e.preventDefault(); playFacade(vid); }
 });
 
 playBtnCtrl.addEventListener('click', (e) => { e.preventDefault(); togglePlay(); });
