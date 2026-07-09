@@ -96,6 +96,18 @@ const releases = [
     }
   },
   {
+    key: 'richmondairportgroundcrew', title: 'Richmond Airport Ground Crew', year: 2024, date: '2024-01-26', type: 'single',
+    art: null,
+    audio: 'mp3/richmondairportgroundcrew.mp3', lyrics: 'lyrics/richmondairportgroundcrew.txt', lyricsType: 'txt',
+    video: '95IP0zr2AfI',
+    links: {
+      bandcamp: 'https://iamdavehawkins.bandcamp.com/track/richmond-airport-ground-crew',
+      spotify: 'https://open.spotify.com/search/richmond%20airport%20ground%20crew%20dave%20hawkins',
+      apple: 'https://music.apple.com/us/search?term=richmond%20airport%20ground%20crew%20dave%20hawkins'
+    }
+  },
+  {
+    // date still estimated — the one 2023 single without a confirmed release date
     key: 'strawberrysummer', title: 'Strawberry Summer', year: 2023, type: 'single',
     art: 'art/strawberrysummer.jpg',
     audio: 'mp3/strawberrysummer.mp3', lyrics: null, lyricsType: null,
@@ -107,40 +119,7 @@ const releases = [
     }
   },
   {
-    key: 'dustyrecord', title: 'Dusty Record', year: 2022, type: 'single',
-    art: 'art/dustyrecord.jpg',
-    audio: 'mp3/dustyrecord.mp3', lyrics: 'lyrics/dustyrecord.txt', lyricsType: 'txt',
-    video: 'O9CZYCK5aRY',
-    links: {
-      bandcamp: 'https://iamdavehawkins.bandcamp.com/track/dusty-record',
-      spotify: 'https://open.spotify.com/search/dusty%20record%20dave%20hawkins',
-      apple: 'https://music.apple.com/us/search?term=dusty%20record%20dave%20hawkins'
-    }
-  },
-  {
-    key: 'thedayyounevercame', title: 'The Day You Never Came', year: 2022, type: 'single',
-    art: 'art/thedayyounevercame.jpg',
-    audio: 'mp3/thedayyounevercame.mp3', lyrics: 'lyrics/thedayyounevercame.txt', lyricsType: 'txt',
-    video: null,
-    links: {
-      bandcamp: 'https://iamdavehawkins.bandcamp.com/track/the-day-you-never-came',
-      spotify: 'https://open.spotify.com/search/the%20day%20you%20never%20came%20dave%20hawkins',
-      apple: 'https://music.apple.com/us/search?term=the%20day%20you%20never%20came%20dave%20hawkins'
-    }
-  },
-  {
-    key: 'upahead', title: 'Up Ahead', year: 2021, type: 'single',
-    art: 'art/upahead.jpg',
-    audio: 'mp3/upahead.mp3', lyrics: 'lyrics/upahead.txt', lyricsType: 'txt',
-    video: 'lYajdnLMBm4',
-    links: {
-      bandcamp: 'https://iamdavehawkins.bandcamp.com/track/up-ahead',
-      spotify: 'https://open.spotify.com/search/up%20ahead%20dave%20hawkins',
-      apple: 'https://music.apple.com/us/search?term=up%20ahead%20dave%20hawkins'
-    }
-  },
-  {
-    key: 'theaspen', title: 'The Aspen', year: 2021, type: 'single',
+    key: 'theaspen', title: 'The Aspen', year: 2023, date: '2023-08-04', type: 'single',
     art: 'art/theaspen.jpg',
     audio: 'mp3/theaspen.mp3', lyrics: 'lyrics/theaspen.txt', lyricsType: 'txt',
     video: null,
@@ -151,18 +130,7 @@ const releases = [
     }
   },
   {
-    key: 'richmondairportgroundcrew', title: 'Richmond Airport Ground Crew', year: 2020, type: 'single',
-    art: null,
-    audio: 'mp3/richmondairportgroundcrew.mp3', lyrics: 'lyrics/richmondairportgroundcrew.txt', lyricsType: 'txt',
-    video: '95IP0zr2AfI',
-    links: {
-      bandcamp: 'https://iamdavehawkins.bandcamp.com/track/richmond-airport-ground-crew',
-      spotify: 'https://open.spotify.com/search/richmond%20airport%20ground%20crew%20dave%20hawkins',
-      apple: 'https://music.apple.com/us/search?term=richmond%20airport%20ground%20crew%20dave%20hawkins'
-    }
-  },
-  {
-    key: 'stairsinwhite', title: 'Stairs in White', year: 2020, type: 'single',
+    key: 'stairsinwhite', title: 'Stairs in White', year: 2023, date: '2023-06-23', type: 'single',
     art: 'art/stairsinwhite.jpg',
     audio: 'mp3/stairsinwhite.mp3', lyrics: 'lyrics/stairsinwhite.txt', lyricsType: 'txt',
     video: 'LFRprDIdUao',
@@ -170,6 +138,39 @@ const releases = [
       bandcamp: 'https://iamdavehawkins.bandcamp.com/track/stairs-in-white',
       spotify: 'https://open.spotify.com/search/stairs%20in%20white%20dave%20hawkins',
       apple: 'https://music.apple.com/us/search?term=stairs%20in%20white%20dave%20hawkins'
+    }
+  },
+  {
+    key: 'thedayyounevercame', title: 'The Day You Never Came', year: 2023, date: '2023-05-19', type: 'single',
+    art: 'art/thedayyounevercame.jpg',
+    audio: 'mp3/thedayyounevercame.mp3', lyrics: 'lyrics/thedayyounevercame.txt', lyricsType: 'txt',
+    video: null,
+    links: {
+      bandcamp: 'https://iamdavehawkins.bandcamp.com/track/the-day-you-never-came',
+      spotify: 'https://open.spotify.com/search/the%20day%20you%20never%20came%20dave%20hawkins',
+      apple: 'https://music.apple.com/us/search?term=the%20day%20you%20never%20came%20dave%20hawkins'
+    }
+  },
+  {
+    key: 'dustyrecord', title: 'Dusty Record', year: 2023, date: '2023-04-21', type: 'single',
+    art: 'art/dustyrecord.jpg',
+    audio: 'mp3/dustyrecord.mp3', lyrics: 'lyrics/dustyrecord.txt', lyricsType: 'txt',
+    video: 'O9CZYCK5aRY',
+    links: {
+      bandcamp: 'https://iamdavehawkins.bandcamp.com/track/dusty-record',
+      spotify: 'https://open.spotify.com/search/dusty%20record%20dave%20hawkins',
+      apple: 'https://music.apple.com/us/search?term=dusty%20record%20dave%20hawkins'
+    }
+  },
+  {
+    key: 'upahead', title: 'Up Ahead', year: 2023, date: '2023-01-06', type: 'single',
+    art: 'art/upahead.jpg',
+    audio: 'mp3/upahead.mp3', lyrics: 'lyrics/upahead.txt', lyricsType: 'txt',
+    video: 'lYajdnLMBm4',
+    links: {
+      bandcamp: 'https://iamdavehawkins.bandcamp.com/track/up-ahead',
+      spotify: 'https://open.spotify.com/search/up%20ahead%20dave%20hawkins',
+      apple: 'https://music.apple.com/us/search?term=up%20ahead%20dave%20hawkins'
     }
   }
 ];
