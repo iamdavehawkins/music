@@ -12,18 +12,7 @@
 // year: best-guess release year — CONFIRM / REORDER as needed.
 const releases = [
   {
-    key: 'howmanymoredecembers', title: 'How Many More Decembers', year: 2025, type: 'single',
-    art: 'art/howmanymoredecembers.jpg',
-    audio: 'mp3/howmanymoredecembers.mp3', lyrics: 'lyrics/howmanymoredecembers.txt', lyricsType: 'txt',
-    video: 'QxNKhkylDGY',
-    links: {
-      bandcamp: 'https://iamdavehawkins.bandcamp.com/track/how-many-more-decembers',
-      spotify: 'https://open.spotify.com/track/7tmRqs4PmRHFncK7Dv2OXV',
-      apple: 'https://music.apple.com/us/song/how-many-more-decembers/1856726930'
-    }
-  },
-  {
-    key: 'halfaliveep', title: 'Half Alive EP', year: 2025, type: 'ep',
+    key: 'halfaliveep', title: 'Half Alive EP', year: 2026, date: '2026-01-30', type: 'ep',
     art: 'art/halfalive.jpg',
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/album/half-alive-ep',
@@ -39,7 +28,18 @@ const releases = [
     ]
   },
   {
-    key: 'woolandfur', title: 'Wool & Fur', year: 2025, type: 'single',
+    key: 'howmanymoredecembers', title: 'How Many More Decembers', year: 2025, date: '2025-11-26', type: 'single',
+    art: 'art/howmanymoredecembers.jpg',
+    audio: 'mp3/howmanymoredecembers.mp3', lyrics: 'lyrics/howmanymoredecembers.txt', lyricsType: 'txt',
+    video: 'QxNKhkylDGY',
+    links: {
+      bandcamp: 'https://iamdavehawkins.bandcamp.com/track/how-many-more-decembers',
+      spotify: 'https://open.spotify.com/track/7tmRqs4PmRHFncK7Dv2OXV',
+      apple: 'https://music.apple.com/us/song/how-many-more-decembers/1856726930'
+    }
+  },
+  {
+    key: 'woolandfur', title: 'Wool & Fur', year: 2025, date: '2025-02-07', type: 'single',
     art: 'art/woolandfur.jpg',
     audio: 'mp3/woolandfur.mp3', lyrics: 'lyrics/woolandfur.txt', lyricsType: 'txt',
     video: 'iN3Lr3CLIcU',
@@ -51,7 +51,7 @@ const releases = [
     bside: { key: 'steelandash', title: 'Steel & Ash', art: 'art/steelandash.jpg', audio: 'mp3/steelandash.mp3', lyrics: null, lyricsType: null, video: null }
   },
   {
-    key: 'itsalongdrivetochristmas', title: "It's a Long Drive to Christmas", year: 2024, type: 'single',
+    key: 'itsalongdrivetochristmas', title: "It's a Long Drive to Christmas", year: 2024, date: '2024-12-10', type: 'single',
     art: 'art/itsalongdrivetochristmas.jpg',
     audio: 'mp3/itsalongdrivetochristmas.mp3', lyrics: 'lyrics/itsalongdrivetochristmas.txt', lyricsType: 'txt',
     video: 'u6ecaHt03eY',
