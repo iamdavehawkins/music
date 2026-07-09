@@ -9,7 +9,7 @@
 
 // type: 'single' | 'ep'.  audio/lyrics may be null.
 // lyricsType: 'lrc' (synced) | 'txt' (static) | null.  video: YouTube id | null.
-// year: best-guess release year — CONFIRM / REORDER as needed.
+// year: best-guess release year; CONFIRM / REORDER as needed.
 const releases = [
   {
     key: 'halfaliveep', title: 'Half Alive EP', year: 2026, date: '2026-01-30', type: 'ep',
@@ -237,7 +237,7 @@ function dlBtn(audio, title) {
 }
 function lyricsLink(key) { return `<button class="txtlink" data-lyrics="${esc(key)}">lyrics</button>`; }
 
-// Click-to-play YouTube thumbnail (facade — no iframe loads until clicked).
+// Click-to-play YouTube thumbnail (facade, no iframe loads until clicked).
 function videoFacade(id, label) {
   return `<div class="vid" data-vid="${esc(id)}" role="button" tabindex="0" aria-label="Play video: ${esc(label)}">
       <img class="vid-thumb" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" loading="lazy">
@@ -306,7 +306,7 @@ function renderCapsule(r) {
     body = `
       <div class="rel-actions"><button class="txtlink" data-playalbum="${esc(r.key)}">&#9654; play all</button></div>
       <ul class="ep-tracks">${rows}</ul>
-      ${videosRow(r.tracks.map(t => ({ id: t.video, label: t.title + ' — video' })))}`;
+      ${videosRow(r.tracks.map(t => ({ id: t.video, label: t.title + ' (video)' })))}`;
   } else {
     body = `<div class="rel-actions">${singleActions(r) || '<span class="small">stream below</span>'}</div>`;
     if (r.bside) {

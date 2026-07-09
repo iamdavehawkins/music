@@ -1,6 +1,6 @@
 /* ============================================================
    THE DAVE HAWKINS ARCHIVE
-   craigslist-core — matches dhawkinslinks + halfaliveep.
+   craigslist-core, matches dhawkinslinks + halfaliveep.
    pure system fonts, gray bars, blue links, offset-shadow cards,
    win95 outset buttons, brutalist bottom player.
    ============================================================ */
@@ -177,7 +177,7 @@ hr { border: none; border-top: 1px solid #ccc; margin: 12px 0; }
     overflow-y: auto;
 }
 .lyrics-box.open { display: block; }
-/* video thumbnails — click-to-play facades */
+/* video thumbnails - click-to-play facades */
 .vids { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; }
 .vid {
     position: relative;
