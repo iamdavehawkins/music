@@ -76,7 +76,7 @@ const releases = [
   {
     key: 'colorsoftheleaves', title: 'Colors of the Leaves', year: 2024, type: 'single',
     art: 'art/colorsoftheleaves.jpg',
-    audio: null, lyrics: 'lyrics/colorsoftheleaves.txt', lyricsType: 'txt',
+    audio: 'mp3/colorsoftheleaves.mp3', lyrics: null, lyricsType: null,
     video: '-D9iPx8mreY',
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/track/colors-of-the-leaves',
@@ -87,7 +87,7 @@ const releases = [
   {
     key: 'santafe', title: 'Santa Fe', year: 2024, type: 'single',
     art: 'art/santafe.jpg',
-    audio: null, lyrics: 'lyrics/santafe.txt', lyricsType: 'txt',
+    audio: 'mp3/santafe.mp3', lyrics: 'lyrics/santafe.txt', lyricsType: 'txt',
     video: null,
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/track/santa-fe',
@@ -98,7 +98,7 @@ const releases = [
   {
     key: 'strawberrysummer', title: 'Strawberry Summer', year: 2023, type: 'single',
     art: 'art/strawberrysummer.jpg',
-    audio: null, lyrics: null, lyricsType: null,
+    audio: 'mp3/strawberrysummer.mp3', lyrics: null, lyricsType: null,
     video: 'xFu3cpPFpOA',
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/track/strawberry-summer',
