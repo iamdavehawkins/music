@@ -63,7 +63,7 @@ const releases = [
     bside: { key: 'nuclearwinterwonderland', title: 'Nuclear Winter Wonderland', art: 'art/nuclearwinterwonderland.jpg', audio: 'mp3/nuclearwinterwonderland.mp3', lyrics: null, lyricsType: null, video: null }
   },
   {
-    key: 'bones', title: 'Bones', year: 2024, type: 'single',
+    key: 'bones', title: 'Bones', year: 2024, date: '2024-10-31', type: 'single',
     art: 'art/bones.jpg',
     audio: 'mp3/bones.mp3', lyrics: null, lyricsType: null,
     video: 'SZ_QA-D0gGA',
@@ -74,7 +74,7 @@ const releases = [
     }
   },
   {
-    key: 'colorsoftheleaves', title: 'Colors of the Leaves', year: 2024, type: 'single',
+    key: 'colorsoftheleaves', title: 'Colors of the Leaves', year: 2024, date: '2024-09-13', type: 'single',
     art: 'art/colorsoftheleaves.jpg',
     audio: 'mp3/colorsoftheleaves.mp3', lyrics: null, lyricsType: null,
     video: '-D9iPx8mreY',
@@ -85,7 +85,7 @@ const releases = [
     }
   },
   {
-    key: 'santafe', title: 'Santa Fe', year: 2024, type: 'single',
+    key: 'santafe', title: 'Santa Fe', year: 2024, date: '2024-05-24', type: 'single',
     art: 'art/santafe.jpg',
     audio: 'mp3/santafe.mp3', lyrics: 'lyrics/santafe.txt', lyricsType: 'txt',
     video: null,
@@ -107,8 +107,7 @@ const releases = [
     }
   },
   {
-    // date still estimated — the one 2023 single without a confirmed release date
-    key: 'strawberrysummer', title: 'Strawberry Summer', year: 2023, type: 'single',
+    key: 'strawberrysummer', title: 'Strawberry Summer', year: 2023, date: '2023-09-29', type: 'single',
     art: 'art/strawberrysummer.jpg',
     audio: 'mp3/strawberrysummer.mp3', lyrics: null, lyricsType: null,
     video: 'xFu3cpPFpOA',
