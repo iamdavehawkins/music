@@ -31,11 +31,15 @@ const releases = [
     key: 'howmanymoredecembers', title: 'How Many More Decembers', year: 2025, date: '2025-11-26', type: 'single',
     art: 'art/howmanymoredecembers.jpg',
     audio: 'mp3/howmanymoredecembers.mp3', lyrics: 'lyrics/howmanymoredecembers.txt', lyricsType: 'txt',
-    video: 'QxNKhkylDGY',
+    video: null,
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/track/how-many-more-decembers',
       spotify: 'https://open.spotify.com/track/7tmRqs4PmRHFncK7Dv2OXV',
       apple: 'https://music.apple.com/us/song/how-many-more-decembers/1856726930'
+    },
+    live: {
+      key: 'howmanymoredecemberslive', title: 'How Many More Decembers (Live)',
+      audio: null, video: 'QxNKhkylDGY', links: null
     }
   },
   {
@@ -66,11 +70,20 @@ const releases = [
     key: 'bones', title: 'Bones', year: 2024, date: '2024-10-31', type: 'single',
     art: 'art/bones.jpg',
     audio: 'mp3/bones.mp3', lyrics: null, lyricsType: null,
-    video: 'SZ_QA-D0gGA',
+    video: 'Y7pT_aJnpMU',
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/track/bones',
       spotify: 'https://open.spotify.com/track/2jcyB4383Nk9NHAPv9aSB7',
       apple: 'https://music.apple.com/us/album/bones/1776039528?i=1776039739'
+    },
+    live: {
+      key: 'boneslive', title: 'Bones (Live)',
+      audio: 'mp3/bones-live.mp3', video: 'SZ_QA-D0gGA',
+      links: {
+        bandcamp: 'https://iamdavehawkins.bandcamp.com/track/bones-live-piano-version',
+        spotify: 'https://open.spotify.com/track/58lJ1sjW1wu0WNVUcmAo76',
+        apple: 'https://music.apple.com/us/song/bones-live-piano-version/1838224466'
+      }
     }
   },
   {
@@ -82,6 +95,14 @@ const releases = [
       bandcamp: 'https://iamdavehawkins.bandcamp.com/track/colors-of-the-leaves',
       spotify: 'https://open.spotify.com/track/7csONNJ4lF6UOkMBIOLc03',
       apple: 'https://music.apple.com/us/album/colors-of-the-leaves/1767340057?i=1767340058'
+    },
+    live: {
+      key: 'colorsoftheleaveslive', title: 'Colors of the Leaves (Live)',
+      audio: 'mp3/colorsoftheleaves-live.mp3', video: null,
+      links: {
+        spotify: 'https://open.spotify.com/track/0aI7VIESiVxzUAPUnfo11g',
+        apple: 'https://music.apple.com/us/song/colors-of-the-leaves-live-piano-version/1838216379'
+      }
     }
   },
   {
@@ -192,6 +213,7 @@ releases.forEach(r => {
     registerTrack(r, 'single', r.art);
     if (r.bside) registerTrack(r.bside, r.title + ' (b-side)', r.art);
   }
+  if (r.live && r.live.audio) registerTrack(r.live, 'live', r.art);
 });
 
 // ============================================================
@@ -239,6 +261,20 @@ function singleActions(t) {
   return a.join(' ');
 }
 
+// A "LIVE" version block (live audio + live-performance video + its links).
+function liveBlock(live) {
+  if (!live) return '';
+  const acts = [];
+  if (live.audio) acts.push(playBtn(live.key));
+  if (live.audio) acts.push(dlBtn(live.audio, live.title));
+  if (live.video) acts.push(videoLink(live.video, live.key));
+  return `
+    <div class="rel-live">
+      <div class="rel-live-row"><span class="live-tag">live</span>${acts.join(' ')}</div>
+      ${live.links ? linksRow(live.links) : ''}
+    </div>`;
+}
+
 function renderCapsule(r) {
   const isEP = r.type === 'ep';
   const badge = isEP ? '<span class="rel-badge">EP</span>'
@@ -282,6 +318,7 @@ function renderCapsule(r) {
           <div class="rel-meta">${esc(String(r.year))} &middot; ${typeLabel}</div>
           ${body}
           ${linksRow(r.links)}
+          ${liveBlock(r.live)}
           <div class="rel-extra">
             <div class="lyrics-box"></div>
             <div class="video-box"><div class="video-frame"></div></div>

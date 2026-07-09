@@ -154,6 +154,12 @@ hr { border: none; border-top: 1px solid #ccc; margin: 12px 0; }
 .bside-tag { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #4F6A89; border: 1px solid #4F6A89; padding: 1px 5px; }
 .bside-title { font-size: 16px; }
 
+/* LIVE version block */
+.rel-live { margin-top: 10px; padding-top: 10px; border-top: 1px solid #ddd; }
+.rel-live-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.live-tag { font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #fff; background: #9B4A34; padding: 2px 6px; }
+.rel-live .rel-links { margin-top: 8px; }
+
 /* inline expandables (lyrics + video) */
 .rel-extra { margin-top: 10px; }
 .lyrics-box {
