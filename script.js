@@ -418,6 +418,12 @@ function markNowPlaying(key) {
   }
 }
 
+// ---- Meta Pixel event helper (no-ops safely if fbq is blocked/absent) ----
+function metaTrack(event, params, custom = false) {
+  if (typeof fbq !== 'function') return;
+  fbq(custom ? 'trackCustom' : 'track', event, params);
+}
+
 async function loadTrack(key, autoplay = true) {
   const t = tracks[key];
   if (!t || !t.audio) return;
@@ -429,6 +435,7 @@ async function loadTrack(key, autoplay = true) {
   playerLyric.textContent = '';
   lastLyricIdx = -1;
   markNowPlaying(key);
+  metaTrack('ViewContent', { content_name: t.title, content_type: 'song', content_category: t.album || '' });
 
   // synced lyrics for the bar (lrc only)
   syncedLyrics = [];
@@ -499,6 +506,7 @@ function playFacade(el) {
   el.classList.add('playing');
   el.removeAttribute('role');
   if (!audio.paused) audio.pause();  // don't fight the audio player
+  metaTrack('ViewContent', { content_name: id, content_type: 'video' });
 }
 
 // ============================================================
@@ -520,6 +528,24 @@ archiveEl.addEventListener('keydown', (e) => {
   if (e.key !== 'Enter' && e.key !== ' ') return;
   const vid = e.target.closest('[data-vid]');
   if (vid) { e.preventDefault(); playFacade(vid); }
+});
+
+// Outbound streaming-platform clicks and mp3 downloads (delegated, covers dynamically rendered archive)
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('a[href]');
+  if (!link) return;
+  if (link.hasAttribute('download')) {
+    metaTrack('Download', { content_name: link.getAttribute('href') }, true);
+    return;
+  }
+  const href = link.href;
+  if (href.includes('bandcamp.com')) metaTrack('StreamingLinkClick', { platform: 'bandcamp' }, true);
+  else if (href.includes('open.spotify.com')) metaTrack('StreamingLinkClick', { platform: 'spotify' }, true);
+  else if (href.includes('music.apple.com')) metaTrack('StreamingLinkClick', { platform: 'apple' }, true);
+});
+
+document.getElementById('emailForm')?.addEventListener('submit', () => {
+  metaTrack('Lead', { content_name: 'email_signup' });
 });
 
 playBtnCtrl.addEventListener('click', (e) => { e.preventDefault(); togglePlay(); });

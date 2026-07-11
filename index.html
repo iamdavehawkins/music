@@ -26,6 +26,24 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="art/halfalive.jpg" type="image/jpeg">
     <script defer src="https://cloud.umami.is/script.js" data-website-id="99efd3af-3c2e-490e-adc0-aa7a12c5f68a"></script>
+
+    <!-- Meta Pixel: replace YOUR_PIXEL_ID with the ID from business.facebook.com/events_manager -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -37,7 +55,7 @@
 <div class="panel panel-hero">
     <p class="panel-title">join the email list</p>
     <p class="panel-subtitle">new songs, videos, and infrequent musings, without a social media algorithm in between us</p>
-    <form action="https://buttondown.com/api/emails/embed-subscribe/iamdavehawkins" method="post" target="popupwindow" onsubmit="window.open('https://newsletter.iamdavehawkins.com', 'popupwindow')">
+    <form id="emailForm" action="https://buttondown.com/api/emails/embed-subscribe/iamdavehawkins" method="post" target="popupwindow" onsubmit="window.open('https://newsletter.iamdavehawkins.com', 'popupwindow')">
         <input type="email" name="email" placeholder="your@email.com">
         <input type="submit" value="join the list">
         <input type="hidden" value="1" name="embed">
