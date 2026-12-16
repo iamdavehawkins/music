@@ -34,7 +34,7 @@ const releases = [
     video: null,
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/track/how-many-more-decembers',
-      spotify: 'https://open.spotify.com/track/7tmRqs4PmRHFncK7Dv2OXV?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm',
+      spotify: 'https://open.spotify.com/track/7tmRqs4PmRHFncK7Dv2OXV?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&si=83dd071ccf764dd6',
       apple: 'https://music.apple.com/us/song/how-many-more-decembers/1856726930'
     },
     live: {
@@ -49,7 +49,7 @@ const releases = [
     video: 'iN3Lr3CLIcU',
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/album/wool-fur-steel-ash',
-      spotify: 'https://open.spotify.com/track/28N2IKHLKaOQnnRePZi1LA?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm',
+      spotify: 'https://open.spotify.com/track/28N2IKHLKaOQnnRePZi1LA?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&si=348e7a649af34160',
       apple: 'https://music.apple.com/us/album/wool-fur/1793999076'
     },
     bside: { key: 'steelandash', title: 'Steel & Ash', art: 'art/steelandash.jpg', audio: 'mp3/steelandash.mp3', lyrics: null, lyricsType: null, video: null }
@@ -61,7 +61,7 @@ const releases = [
     video: 'u6ecaHt03eY',
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/album/its-a-long-drive-to-christmas-nuclear-winter-wonderland',
-      spotify: 'https://open.spotify.com/track/4EGsxw8ZSMPNDK0NIzHduA?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm',
+      spotify: 'https://open.spotify.com/track/4EGsxw8ZSMPNDK0NIzHduA?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&si=9ecfbba12bf04543',
       apple: 'https://music.apple.com/us/song/its-a-long-drive-to-christmas/1782532689'
     },
     bside: { key: 'nuclearwinterwonderland', title: 'Nuclear Winter Wonderland', art: 'art/nuclearwinterwonderland.jpg', audio: 'mp3/nuclearwinterwonderland.mp3', lyrics: null, lyricsType: null, video: null }
@@ -73,7 +73,7 @@ const releases = [
     video: 'Y7pT_aJnpMU',
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/track/bones',
-      spotify: 'https://open.spotify.com/track/2jcyB4383Nk9NHAPv9aSB7?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm',
+      spotify: 'https://open.spotify.com/track/2jcyB4383Nk9NHAPv9aSB7?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&si=47accc57516c43ce',
       apple: 'https://music.apple.com/us/album/bones/1776039528?i=1776039739'
     },
     live: {
@@ -81,7 +81,7 @@ const releases = [
       audio: 'mp3/bones-live.mp3', video: 'SZ_QA-D0gGA',
       links: {
         bandcamp: 'https://iamdavehawkins.bandcamp.com/track/bones-live-piano-version',
-        spotify: 'https://open.spotify.com/track/58lJ1sjW1wu0WNVUcmAo76?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm',
+        spotify: 'https://open.spotify.com/track/58lJ1sjW1wu0WNVUcmAo76?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&si=667da4eb62034c19',
         apple: 'https://music.apple.com/us/song/bones-live-piano-version/1838224466'
       }
     }
@@ -93,14 +93,14 @@ const releases = [
     video: '-D9iPx8mreY',
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/track/colors-of-the-leaves',
-      spotify: 'https://open.spotify.com/track/7csONNJ4lF6UOkMBIOLc03?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm',
+      spotify: 'https://open.spotify.com/track/7csONNJ4lF6UOkMBIOLc03?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&si=efbeb671d33e4295',
       apple: 'https://music.apple.com/us/album/colors-of-the-leaves/1767340057?i=1767340058'
     },
     live: {
       key: 'colorsoftheleaveslive', title: 'Colors of the Leaves (Live)',
       audio: 'mp3/colorsoftheleaves-live.mp3', video: null,
       links: {
-        spotify: 'https://open.spotify.com/track/0aI7VIESiVxzUAPUnfo11g?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm',
+        spotify: 'https://open.spotify.com/track/0aI7VIESiVxzUAPUnfo11g?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&si=eb61ca744a994a16',
         apple: 'https://music.apple.com/us/song/colors-of-the-leaves-live-piano-version/1838216379'
       }
     }
@@ -112,7 +112,7 @@ const releases = [
     video: null,
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/track/santa-fe',
-      spotify: 'https://open.spotify.com/track/4EyzQwjShHM0mEYZ9opnCq?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm',
+      spotify: 'https://open.spotify.com/track/4EyzQwjShHM0mEYZ9opnCq?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&si=b6928c4b42834e76',
       apple: 'https://music.apple.com/us/album/santa-fe/1747420462?i=1747420463'
     }
   },
@@ -134,7 +134,7 @@ const releases = [
     video: 'xFu3cpPFpOA',
     links: {
       bandcamp: 'https://iamdavehawkins.bandcamp.com/track/strawberry-summer',
-      spotify: 'https://open.spotify.com/track/5pGtnfN61RAYLBpTJW4BHH?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm',
+      spotify: 'https://open.spotify.com/track/5pGtnfN61RAYLBpTJW4BHH?context=spotify:playlist:57yZolIWjYnx2j8qVNhbcm&si=362bff1c482a4e41',
       apple: 'https://music.apple.com/us/album/strawberry-summer-single/1707644050'
     }
   },
